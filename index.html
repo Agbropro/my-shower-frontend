@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="my-shower — pay-per-shower credit controller. Pixel-art interface for a real backend: buy credits, claim the free tap, run the shower."
+    />
+    <title>my-shower - shower controller</title>
+    <style>
+      /* First paint before React + CSS arrive: a flat wall + tiny label.
+         No flash of unstyled centered content. System fonts only. */
+      html { background: #0d1b2a; }
+      body { margin: 0; }
+      #root:empty::after {
+        content: "connecting…";
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: #caf0f8;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding:2rem;font-family:ui-monospace,monospace;color:#caf0f8;">
+        The my-shower controller needs JavaScript to poll the backend.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

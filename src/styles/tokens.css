@@ -1,0 +1,58 @@
+/* ─── my-shower design tokens ──────────────────────────────────────────
+ *  Palette: 8 fixed colors, no gradients.
+ *  Frame:   125ms (8fps) shared across all animated layers.
+ */
+
+:root {
+  /* Palette */
+  --bg-0:   #0d1b2a;  /* page / deepest background    */
+  --bg-1:   #1b263b;  /* panels, plates, tiles        */
+  --bg-2:   #415a77;  /* mid-tone accents, borders    */
+  --metal:  #778da9;  /* shower head, chrome          */
+  --water:  #48cae4;  /* water stream                 */
+  --splash: #90e0ef;  /* splash particles             */
+  --glow:   #caf0f8;  /* highlights, text             */
+  --white:  #ffffff;  /* pure white (sparingly)       */
+
+  /* Semantic */
+  --fg:           var(--glow);
+  --fg-dim:       var(--metal);
+  --accent:       var(--water);
+  --danger:       #ff6b6b;
+  --success:      #51cf66;
+  --warn:         #ffd43b;
+  --focus-ring:   var(--water);
+
+  /* Frame */
+  --frame: 125ms;
+
+  /* Type */
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas,
+               "Liberation Mono", monospace;
+  --font-size-xs:   11px;
+  --font-size-sm:   13px;
+  --font-size-md:   15px;
+  --font-size-hero: 28px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Layout */
+  --max-width: 960px;
+  --scene-aspect: 1;
+}
+
+/* Reduced motion: disable all CSS transitions/animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
