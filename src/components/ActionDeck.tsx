@@ -96,8 +96,8 @@ function ActionError({
           </button>
         )}
         <button className="btn btn--small btn--ghost" onClick={onDismiss} type="button" aria-label="Dismiss error">
-          ×
-        </button>
+            Dismiss
+          </button>
       </span>
     </div>
   );
@@ -108,7 +108,7 @@ function ActionSuccess({ message, onDismiss }: { message: string; onDismiss: () 
     <div className="action-success" role="status" aria-live="polite">
       <span>{message}</span>
       <button className="btn btn--small btn--ghost" onClick={onDismiss} type="button" aria-label="Dismiss">
-        ×
+        Dismiss
       </button>
     </div>
   );

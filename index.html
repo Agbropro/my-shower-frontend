@@ -3,16 +3,24 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eef2f3" />
     <meta
       name="description"
-      content="my-shower — pay-per-shower credit controller. Pixel-art interface for a real backend: buy credits, claim the free tap, run the shower."
+      content="my-shower — a pay-per-shower credit controller. A pixel-art meter for a real backend: top up, claim the free tap, run the shower."
     />
-    <title>my-shower - shower controller</title>
+    <title>my-shower, the meter</title>
     <style>
-      /* First paint before React + CSS arrive: a flat wall + tiny label.
-         No flash of unstyled centered content. System fonts only. */
-      html { background: #0d1b2a; }
-      body { margin: 0; }
+      /* Hallmark · app · theme custom (refined utility meter) · posture restrained · grounded 2027-01-01 */
+      /* First paint before React + CSS arrive: the paper tone + a quiet
+         label. No dark flash, no tracked caps. System fonts only. Colours
+         are declared as custom properties so the first-paint block (which
+         can't import the token file) still resolves through a named token. */
+      :root {
+        --boot-paper: #eef2f3;
+        --boot-ink: #3a4650;
+      }
+      html { background: var(--boot-paper); overflow-x: clip; }
+      body { margin: 0; overflow-x: clip; }
       #root:empty::after {
         content: "connecting…";
         position: fixed;
@@ -21,16 +29,15 @@
         place-items: center;
         font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
         font-size: 13px;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        color: #caf0f8;
+        font-weight: 500;
+        color: var(--boot-ink);
       }
     </style>
   </head>
   <body>
     <div id="root"></div>
     <noscript>
-      <p style="padding:2rem;font-family:ui-monospace,monospace;color:#caf0f8;">
+      <p style="padding:2rem;font-family:ui-monospace,monospace;color:inherit;">
         The my-shower controller needs JavaScript to poll the backend.
       </p>
     </noscript>

@@ -1,58 +1,77 @@
-/* ─── my-shower design tokens ──────────────────────────────────────────
- *  Palette: 8 fixed colors, no gradients.
- *  Frame:   125ms (8fps) shared across all animated layers.
- */
+/* Hallmark · app · theme custom (refined utility meter) · posture restrained · grounded 2027-01-01 · job revamp
+ * Cool mist-paper, near-black ink, one cerulean water accent under 5%.
+ * Tabular figures on every number; hairline seams; one filled primary. */
+
+/* Posture: Restrained. The cerulean "water" carries the on-state, focus,
+ *  and the one filled primary control. It stays well under 5% of the canvas. */
 
 :root {
-  /* Palette */
-  --bg-0:   #0d1b2a;  /* page / deepest background    */
-  --bg-1:   #1b263b;  /* panels, plates, tiles        */
-  --bg-2:   #415a77;  /* mid-tone accents, borders    */
-  --metal:  #778da9;  /* shower head, chrome          */
-  --water:  #48cae4;  /* water stream                 */
-  --splash: #90e0ef;  /* splash particles             */
-  --glow:   #caf0f8;  /* highlights, text             */
-  --white:  #ffffff;  /* pure white (sparingly)       */
+  /* ── Paper (cool mint-grey, tinted toward the water hue) ───────────── */
+  --color-paper:    oklch(96.8% 0.012 215);
+  --color-paper-2:  oklch(93.8% 0.014 215);
+  --color-paper-3:  oklch(90.8% 0.016 215);
+  --color-ink:      oklch(24% 0.02 225);
+  --color-ink-2:    oklch(38% 0.02 225);
+  --color-muted:    oklch(48% 0.018 220);
+  --color-rule:     oklch(84% 0.014 215);
 
-  /* Semantic */
-  --fg:           var(--glow);
-  --fg-dim:       var(--metal);
-  --accent:       var(--water);
-  --danger:       #ff6b6b;
-  --success:      #51cf66;
-  --warn:         #ffd43b;
-  --focus-ring:   var(--water);
+  /* ── The water accent (cerulean) ──────────────────────────────────── */
+  --color-water:        oklch(52% 0.15 240);
+  --color-water-ink:    oklch(98% 0.01 240);
+  --color-water-soft:   oklch(90% 0.05 235);
+  --color-water-on:     oklch(72% 0.13 232);   /* live water / ON lamp */
+  --color-water-deep:   oklch(46% 0.13 240);   /* filled-control fill (4.5:1 on water-ink) */
 
-  /* Frame */
-  --frame: 125ms;
+  /* ── Signals (strictly state-only, never decorative) ──────────────── */
+  --color-ok:       oklch(58% 0.14 150);
+  --color-ok-soft:  oklch(91% 0.05 150);
+  --color-warn:     oklch(78% 0.12 80);
+  --color-warn-soft: oklch(94% 0.05 85);
+  --color-danger:   oklch(56% 0.19 25);
+  --color-danger-soft: oklch(93% 0.04 25);
 
-  /* Type */
+  /* ── Type ──────────────────────────────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Inter, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas,
-               "Liberation Mono", monospace;
-  --font-size-xs:   11px;
-  --font-size-sm:   13px;
-  --font-size-md:   15px;
-  --font-size-hero: 28px;
+    "Liberation Mono", monospace;
+  /* Utility-meter scale: close ratios, one big hero figure. */
+  --text-xs:   0.75rem;   /* 12px labels */
+  --text-sm:   0.875rem;  /* 14px meta */
+  --text-md:   1rem;      /* 16px body / figures */
+  --text-lg:   1.375rem;  /* 22px stat value */
+  --text-xl:   2rem;      /* 32px stat value */
+  --text-hero: clamp(2.25rem, 1rem + 7vw, 3.5rem); /* the spendable hero */
 
-  /* Spacing */
+  /* ── Spacing (4px base) ────────────────────────────────────────────── */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
+  --space-5: 20px;
+  --space-6: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
 
-  /* Layout */
-  --max-width: 960px;
+  /* ── Frame / motion ────────────────────────────────────────────────── */
+  --frame: 125ms;                       /* 8fps pixel frame clock */
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --ease-out: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+
+  /* ── Radii (one per level) ─────────────────────────────────────────── */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* ── Layout ─────────────────────────────────────────────────────────── */
+  --max-width: 1040px;
   --scene-aspect: 1;
 }
 
-/* Reduced motion: disable all CSS transitions/animations */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+/* Every colour and font resolves through a token (Floor 1). The pixel art
+ *  keeps its own palette inside the SVG files (public/art/*), which are
+ *  presentation assets, not UI chrome. */

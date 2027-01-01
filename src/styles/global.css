@@ -1,4 +1,4 @@
-/* ─── Global reset + layout ───────────────────────────────────────────── */
+/* ─── Global reset ─────────────────────────────────────────────────────── */
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -6,96 +6,122 @@
   padding: 0;
 }
 
+html,
+body {
+  overflow-x: clip; /* Floor 34: clip, never hidden/100vw */
+}
+
 html {
-  background: var(--bg-0);
-  color: var(--fg);
-  font-family: var(--font-mono);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.4;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* keep the canvas; sticky/fixed (banners, drawer) still work */
+  scrollbar-gutter: stable;
 }
 
 body {
-  min-height: 100vh;
-  background: var(--bg-0);
+  min-height: 100dvh;
+  background: var(--color-paper);
 }
 
-#root {
-  min-height: 100vh;
+/* Tabular figures everywhere a number is measured. */
+.font-figure,
+.plate__value,
+.meter__value,
+.ledger-row__delta,
+.ledger-row__monetary {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Pixelated image backstop */
 img {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 }
 
-/* Focus visible — no focus is invisible */
+/* Focus — instant, token-driven, high contrast on light paper (Floor 26a). */
 :focus-visible {
-  outline: 2px solid var(--focus-ring);
+  outline: 2px solid var(--color-water);
   outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
-
 :focus:not(:focus-visible) {
   outline: none;
 }
 
-/* No user-select on scene images */
+/* Selection + caret (F16: themed browser surfaces). */
+::selection {
+  background: var(--color-water-soft);
+  color: var(--color-ink);
+}
+html { caret-color: var(--color-water); }
+* {
+  scrollbar-color: var(--color-rule) transparent;
+}
+
+/* Scene images: no accidental drag / select. */
 img[draggable="false"] {
   user-select: none;
   -webkit-user-select: none;
 }
 
-/* ─── App shell ───────────────────────────────────────────────────────── */
+/* ─── App shell ────────────────────────────────────────────────────────── */
+/* Left-biased primary axis: the scene + meter run the left, the HUD column
+ *  the right. The container caps (Floor 14 / 44d) and gutters grow at 1920. */
 
 .app {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: var(--space-5) var(--space-4);
+  padding: var(--space-6) var(--space-5) var(--space-8);
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  min-height: 100vh;
+  gap: var(--space-5);
+  min-height: 100dvh;
 }
 
 .app__header {
-  text-align: center;
-  padding: var(--space-2) 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
 }
 
 .title {
-  font-size: var(--font-size-hero);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--white);
+  font-size: var(--text-xl);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  font-synthesis: none;
+  overflow-wrap: break-word;
+  min-width: 0;
 }
 
 .subtitle {
-  font-size: var(--font-size-sm);
-  color: var(--fg-dim);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: var(--text-sm);
+  color: var(--color-muted);
 }
 
 .app__main {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-5);
 }
 
+/* ─── Scene ────────────────────────────────────────────────────────────── */
 .app__scene {
   position: relative;
   width: 100%;
-  max-width: 320px;
+  max-width: 360px;
   aspect-ratio: var(--scene-aspect);
-  margin: 0 auto;
-  background: var(--bg-0);
-  border: 2px solid var(--bg-2);
+  background: var(--color-paper-2);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-lg);
   overflow: hidden;
-  border-radius: 2px;
 }
 
-/* Scene inner layers */
 .scene {
   position: absolute;
   inset: 0;
@@ -107,28 +133,29 @@ img[draggable="false"] {
   height: 100%;
 }
 
-/* Pending overlay */
+/* An in-flight action briefly dims the scene — a progress cue, not a fake
+ *  state. transform/opacity only (Floor 10a). */
 .scene-pending {
   position: absolute;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: color-mix(in srgb, var(--bg-0) 50%, transparent);
+  background: color-mix(in oklab, var(--color-paper) 40%, transparent);
   z-index: 99;
 }
 
 .scene-pending__dot {
-  width: 8px;
-  height: 8px;
-  background: var(--accent);
-  image-rendering: pixelated;
-  animation: pending-pulse 1s ease-in-out infinite alternate;
+  width: 10px;
+  height: 10px;
+  background: var(--color-water);
+  border-radius: 50%;
+  animation: pending-pulse var(--dur-long) var(--ease-in-out) infinite alternate;
 }
 
 @keyframes pending-pulse {
-  0%   { opacity: 0.4; }
-  100% { opacity: 1; }
+  from { opacity: 0.5; transform: translateY(0); }
+  to   { opacity: 1;   transform: translateY(-4px); }
 }
 
 .app__secondary {
@@ -136,16 +163,19 @@ img[draggable="false"] {
   justify-content: flex-end;
 }
 
+/* ─── Two-column desk (≥1080) ──────────────────────────────────────────── */
 @media (min-width: 1080px) {
   .app__main {
     display: grid;
-    grid-template-columns: 1fr 340px;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     grid-template-rows: auto auto auto auto;
-    gap: var(--space-4);
+    gap: var(--space-5);
+    align-items: start;
   }
-  .app__scene     { grid-row: 1 / 3; grid-column: 1; }
-  .hud            { grid-row: 1 / 3; grid-column: 2; align-content: start; }
-  .grant-list     { grid-row: 3 / 4; grid-column: 2; }
-  .deck           { grid-row: 3 / 4; grid-column: 1; align-self: end; }
-  .app__secondary { grid-row: 4 / 5; grid-column: 1 / 3; }
+  /* Left column: the machine (meter on top of the scene) + its scene + deck. */
+  .app__scene     { grid-row: 1 / 2; grid-column: 1; align-self: start; }
+  .hud            { grid-row: 1 / 2; grid-column: 2; align-content: start; }
+  .grant-list     { grid-row: 2 / 3; grid-column: 2; }
+  .deck           { grid-row: 2 / 3; grid-column: 1; align-self: start; }
+  .app__secondary { grid-row: 3 / 4; grid-column: 1 / 3; }
 }

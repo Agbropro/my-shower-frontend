@@ -1,7 +1,8 @@
 /** Display formatting helpers that glue domain-level formatters to UI
  *  contexts. These are thin wrappers — no logic lives here. */
 
-import { formatCredits, formatMoney, formatSigned } from "../domain/decimal";
+import Big from "big.js";
+import { formatCredits, formatMoney, formatSigned, isPositive } from "../domain/decimal";
 import { formatLocalHM, formatLocalTime, relativeAgeMs } from "../domain/time";
 import type { DecimalString, Grant, ShowerState } from "../domain/types";
 import { formatGrantExpiry, isGrantActive, isGrantExpired, isGrantSpent } from "../use-cases/grants";
@@ -68,6 +69,37 @@ export function fmtDelta(v: DecimalString): string {
 /** Format the burn rate display. */
 export function fmtBurn(v: DecimalString): string {
   return formatCredits(v);
+}
+
+/** Format the base consumption rate (credits per second, before multiplier). */
+export function fmtBaseRate(v: DecimalString): string {
+  return formatCredits(v);
+}
+
+/**
+ * Estimated "time left" at the current burn rate.
+ * Derived from spendable ÷ burn_rate_per_second (server-driven; big.js — no
+ * float). Returns "—" when there is nothing to burn or the rate is zero, so
+ * the meter can say "add credits" instead of a fake duration.
+ */
+export function fmtTimeLeft(spendable: DecimalString, burn: DecimalString): string {
+  if (!isPositive(spendable) || !isPositive(burn)) return "—";
+  let secs: number;
+  try {
+    // spendable ÷ burn = seconds remaining. big.js does the decimal division;
+    // the single `Number()` is for the integer Math.round only — a display
+    // label, never a value that round-trips through the API.
+    secs = Math.round(Number(new Big(spendable).div(burn).toFixed(0)));
+  } catch {
+    return "—";
+  }
+  if (secs <= 0) return "<1s";
+  const h = Math.floor(secs / 3600);
+  const m = Math.floor((secs % 3600) / 60);
+  const s = secs % 60;
+  if (h > 0) return `${h}h ${m}m left`;
+  if (m > 0) return `${m}m ${s}s left`;
+  return `${s}s left`;
 }
 
 /** Format the multiplier + rate card version chip. */

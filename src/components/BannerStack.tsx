@@ -33,24 +33,30 @@ export function BannerStack({ offline, stale, actionError, onDismissAction }: Ba
     <div className="banner-stack" aria-live="assertive">
       {offline && (
         <div className="banner banner--offline" role="alert">
-          <span className="banner__icon" aria-hidden="true">⚠</span>
+          <span className="banner__icon" aria-hidden="true" />
           <span className="banner__body">{COPY.offline}</span>
         </div>
       )}
       {stale && !offline && (
         <div className="banner banner--stale" role="status">
-          <span className="banner__icon" aria-hidden="true">·</span>
+          <span className="banner__icon" aria-hidden="true" />
           <span className="banner__body">{COPY.stale}</span>
         </div>
       )}
       {actionError !== null && !dismissed && (
         <div className="banner banner--error" role="alert">
-          <span className="banner__icon" aria-hidden="true">✕</span>
+          <span className="banner__icon" aria-hidden="true" />
           <span className="banner__body">
             <strong>{actionError.title}</strong>
             {actionError.lines.length > 0 && ` — ${actionError.lines[0]}`}
           </span>
-          <button className="banner__close" onClick={() => { setDismissed(true); onDismissAction(); }} aria-label="Dismiss error">×</button>
+          <button
+            className="banner__close"
+            onClick={() => { setDismissed(true); onDismissAction(); }}
+            aria-label="Dismiss error"
+          >
+            Close
+          </button>
         </div>
       )}
     </div>

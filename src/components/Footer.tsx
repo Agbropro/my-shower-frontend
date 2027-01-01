@@ -36,7 +36,8 @@ export function Footer({ online, lastSyncMs, rateCardVersion, multiplier }: Foot
       </div>
       {rateCardVersion !== null && multiplier !== null && (
         <div className="footer__rate">
-          <span>v{rateCardVersion} · ×{multiplier}</span>
+          <span className="footer__rate-v">v{rateCardVersion}</span>
+          <span className="footer__rate-x">×{multiplier}</span>
         </div>
       )}
       <div className="footer__note">{COPY.footerNote}</div>

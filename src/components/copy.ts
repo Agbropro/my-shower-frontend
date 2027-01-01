@@ -3,13 +3,14 @@
 
 export const COPY = {
   title: "my-shower",
-  subtitle: "pay-per-shower · pixel edition",
+  subtitle: "pay-per-shower, pixel edition",
 
-  // HUD chips
+  // HUD cells
   spendable: "Spendable",
   balance: "Balance",
   state: "State",
   burn: "Burn",
+  baseRate: "Base",
   rateCard: "Rate",
   updated: "Updated",
 

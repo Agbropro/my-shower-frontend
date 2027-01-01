@@ -38,6 +38,9 @@ export interface ShowerState {
   shower_state: ShowerMode;
   currency: string;
   price_per_credit: DecimalString;
+  /** Optional in the client model: present in every live response, but the
+   *  UI degrades gracefully (hides the base-rate plate) if absent. */
+  base_consumption_rate?: DecimalString;
   multiplier: DecimalString;
   rate_card_version: number;
   burn_rate_per_second: DecimalString;
